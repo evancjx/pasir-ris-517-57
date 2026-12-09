@@ -27,6 +27,8 @@
     if (event.target === viewer) viewer.close();
   });
   viewer.addEventListener("close", () => {
+    // A queued close event can arrive after another image has opened.
+    if (viewer.open) return;
     image.removeAttribute("src");
     if (opener) opener.focus({ preventScroll: true });
   });
