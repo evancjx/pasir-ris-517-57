@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ee">
+  <meta name="description" content="Walk through the furnished Pasir Ris apartment from its common access balcony to its living spaces and bedrooms.">
+  <title>Apartment walkthrough · Pasir Ris Residence</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./walk.css">
+  <script type="module" src="./tour.js"></script>
+</head>
+<body>
+  <main>
+    <div class="journey" id="journey">
+      <div class="tour-frame">
+        <header class="mast">
+          <a href="../" class="back"><span aria-hidden="true">←</span> Gallery</a>
+          <h1>Pasir Ris <i>Residence</i></h1>
+          <a href="#room-stills" id="to-stills">Room stills</a>
+        </header>
+        <div class="stage" id="stage">
+          <img class="poster" src="../assets/furnished-plan.webp" width="1254" height="1254" alt="Furnished apartment plan viewed from above, with the common access balcony along the bottom.">
+          <canvas id="scene" aria-label="Interactive three-dimensional model of the apartment"></canvas>
+        </div>
+        <div class="console">
+          <div class="chapter-copy">
+            <div class="room-byline"><p class="kicker" id="chapter-index">Apartment walkthrough</p><button id="file-button" type="button" hidden>Room file</button></div>
+            <h2 id="chapter-title">Furnished plan</h2>
+            <p id="chapter-description">Enter from the common access balcony and follow the rooms through the apartment.</p>
+          </div>
+          <div class="controls" id="controls" hidden>
+            <div class="toolbar">
+              <button type="button" id="play" aria-pressed="false">Play tour</button>
+              <button type="button" id="prev" aria-label="Previous chapter" title="Previous chapter">←</button>
+              <label class="sr" for="chapter-select">Jump to a chapter</label>
+              <select id="chapter-select"></select>
+              <button type="button" id="next" aria-label="Next chapter" title="Next chapter">→</button>
+            </div>
+            <label class="sr" for="timeline">Walkthrough position</label>
+            <input type="range" id="timeline" min="0" max="10000" value="0">
+            <span class="scroll-note">Scroll to walk · Drag the slider to scrub</span>
+          </div>
+          <div class="start" id="start">
+            <p id="status" role="status">Read the room stills below or open the project gallery.</p>
+            <button id="enable" type="button" hidden>Start 3D walkthrough</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section id="room-stills" class="stills" aria-labelledby="stills-title">
+      <div class="stills-head"><h2 id="stills-title" tabindex="-1">Room stills</h2><a href="../#rooms">Design gallery</a></div>
+      <!-- chapter-stills -->
+      <nav class="stills-nav" aria-label="Still chapters"><a href="#still-floor-plan">Furnished plan</a><a href="#still-entrance">At the entrance</a><a href="#still-living-room">Living room</a><a href="#still-study">Reading studio</a><a href="#still-kitchen-dining">Kitchen &amp; dining</a><a href="#still-common-bath">Common bathroom</a><a href="#still-store">Store</a><a href="#still-main-bedroom">Main bedroom</a><a href="#still-ensuite">Ensuite</a><a href="#still-bedroom-2">Bedroom 2</a><a href="#still-bedroom-3">Bedroom 3</a><a href="#still-closing-plan">Return to the plan</a></nav>
+      <div class="still-grid"><figure id="still-floor-plan"><img src="./stills/floor-plan.webp" width="1130" height="722" loading="lazy" alt="Furnished plan in the apartment model"><figcaption><h3>Furnished plan</h3><p>The shared access balcony runs along the front of the apartment.</p></figcaption></figure>
+<figure id="still-entrance"><img src="./stills/entrance.webp" width="1130" height="722" loading="lazy" alt="At the entrance in the apartment model"><figcaption><h3>At the entrance</h3><p>The front door opens directly into the living room beside the study.</p></figcaption></figure>
+<figure id="still-living-room"><img src="./stills/living-room.webp" width="1130" height="722" loading="lazy" alt="Living room in the apartment model"><figcaption><h3>Living room</h3><p>A low teak sofa and a terracotta-tiled coffee table frame the seating area.</p></figcaption></figure>
+<figure id="still-study"><img src="./stills/study.webp" width="1130" height="722" loading="lazy" alt="Reading studio in the apartment model"><figcaption><h3>Reading studio</h3><p>The future room becomes a quiet study with a desk by the front window.</p></figcaption></figure>
+<figure id="still-kitchen-dining"><img src="./stills/kitchen-dining.webp" width="1130" height="722" loading="lazy" alt="Kitchen &amp; dining in the apartment model"><figcaption><h3>Kitchen &amp; dining</h3><p>Cane dining chairs sit beside the celadon-tiled cooking and washing areas.</p></figcaption></figure>
+<figure id="still-common-bath"><img src="./stills/common-bath.webp" width="1130" height="722" loading="lazy" alt="Common bathroom in the apartment model"><figcaption><h3>Common bathroom</h3><p>The shared bathroom opens off the narrow rear section of the kitchen.</p></figcaption></figure>
+<figure id="still-store"><img src="./stills/store.webp" width="1130" height="722" loading="lazy" alt="Store in the apartment model"><figcaption><h3>Store</h3><p>The compact store opens onto the passage between the kitchen and bedrooms.</p></figcaption></figure>
+<figure id="still-main-bedroom"><img src="./stills/main-bedroom.webp" width="1130" height="722" loading="lazy" alt="Main bedroom in the apartment model"><figcaption><h3>Main bedroom</h3><p>A cane headboard and olive linen sit across from the ensuite wall.</p></figcaption></figure>
+<figure id="still-ensuite"><img src="./stills/ensuite.webp" width="1130" height="722" loading="lazy" alt="Ensuite in the apartment model"><figcaption><h3>Ensuite</h3><p>The private bathroom is reached from the side of the main bedroom.</p></figcaption></figure>
+<figure id="still-bedroom-2"><img src="./stills/bedroom-2.webp" width="1130" height="722" loading="lazy" alt="Bedroom 2 in the apartment model"><figcaption><h3>Bedroom 2</h3><p>The second bedroom shares the rear window wall with the main bedroom.</p></figcaption></figure>
+<figure id="still-bedroom-3"><img src="./stills/bedroom-3.webp" width="1130" height="722" loading="lazy" alt="Bedroom 3 in the apartment model"><figcaption><h3>Bedroom 3</h3><p>A recessed doorway leads to the third bedroom on the access-balcony side.</p></figcaption></figure>
+<figure id="still-closing-plan"><img src="./stills/closing-plan.webp" width="1130" height="722" loading="lazy" alt="Return to the plan in the apartment model"><figcaption><h3>Return to the plan</h3><p>The overhead view brings the rooms back into their original arrangement.</p></figcaption></figure></div>
+      <!-- /chapter-stills -->
+      <footer>The layout and furnishings are a design proposal. Window details, ceiling heights and daylight are illustrative.</footer>
+    </section>
+  </main>
+  <dialog id="room-file" aria-labelledby="file-title">
+    <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    <p class="kicker">Room file</p>
+    <h2 id="file-title"></h2>
+    <p id="file-detail"></p>
+    <dl><dt>Proposed finishes</dt><dd id="file-material"></dd><dt>Plan reference</dt><dd id="file-dimension"></dd></dl>
+  </dialog>
+</body>
+</html>
